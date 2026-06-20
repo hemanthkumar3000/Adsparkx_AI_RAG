@@ -1,0 +1,36 @@
+# Ignore Python cache and build files
+__pycache__/
+*.py[cod]
+*.log
+*.sqlite3
+*.db
+*.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.env/
+.venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.local
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/
+
+data/chroma_db/
+.env
+__pycache__/
+*.pyc
+
+# Chroma / vector DB data
+data/chroma_db/
