@@ -33,3 +33,41 @@ The agent uses **Retrieval-Augmented Generation (RAG)** to ground responses in a
 ---
 
 ## 🏗️ Architecture Diagram
+User (Streamlit UI)
+        │
+        ▼
+    main.py  ────────────────────────────────────────────────────────────────
+        │
+        ├─ PersonaDetector (persona_detector.py)
+        │      - Rule-based + optional LLM classifier
+        │      - Outputs: persona + confidence scores
+        │
+        ├─ RAGPipeline (rag_pipeline.py)
+        │      - Document loaders (MD, PDF, etc.)
+        │      - Text splitter (RecursiveCharacterTextSplitter)
+        │      - Embeddings (Sentence Transformers / LangChain embeddings)
+        │      - Vector store (ChromaDB)
+        │      - Retrieval + retrieval confidence
+        │
+        ├─ ResponseGenerator (response_generator.py)
+        │      - Persona-specific prompts
+        │      - Uses LLM (ChatOllama / OpenAI / Google) if available
+        │      - Fallback: template-based response grounded on retrieved chunks
+        │
+        ├─ EscalationManager (escalation.py)
+        │      - Checks:
+        │          • No / low-quality retrieval
+        │          • Sensitive topics (billing, password, legal, etc.)
+        │          • Repeated user frustration (unsatisfied_count)
+        │      - Decides: respond vs escalate
+        │
+        └─ HandoffSummary (handoff.py)
+               - Builds JSON summary for human agent:
+                   • persona
+                   • issue
+                   • documents_used
+                   • attempted_steps
+                   • recommendation
+                   • conversation_history
+                   • escalation_reason
+                   • timestamp
